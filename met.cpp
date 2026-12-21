@@ -839,48 +839,48 @@ DrawFrame(Areas[CurrentArea].frametable[enemynum], CurrentArea, (objptr[2] & 0x0
 unsigned char *GetStructPointer(unsigned int structnum, unsigned int areanum)
 {
 unsigned int structptrofs;
-void *p;
+const unsigned char *p;
 unsigned char *structdata;
 
 structptrofs = Areas[areanum].structptrofs - 0x08000 + Areas[areanum].ROMofs;
 p = &fileptr[structptrofs + (structnum << 1)];
-structdata = *(unsigned short *)p - 0x08000 + Areas[areanum].ROMofs + fileptr;
+structdata = (p[0] | (p[1] << 8)) - 0x08000 + Areas[areanum].ROMofs + fileptr;
 return structdata;
 };
 
 unsigned char *GetRoomPointer(unsigned int roomnum, unsigned int areanum)
 {
 unsigned int roomptrofs;
-void *p;
+const unsigned char *p;
 unsigned char *roomdata;
 
 roomptrofs = Areas[areanum].roomptrofs - 0x08000 + Areas[areanum].ROMofs;
 p = &fileptr[roomptrofs + (roomnum << 1)];
-roomdata = *(unsigned short *)p - 0x08000 + Areas[areanum].ROMofs + fileptr;
+roomdata = (p[0] | (p[1] << 8)) - 0x08000 + Areas[areanum].ROMofs + fileptr;
 return roomdata;
 };
 
 unsigned char *GetSpritePosPointer(unsigned int posnum, unsigned int areanum)
 {
 unsigned int sprpos2ptrofs;
-void *p;
+const unsigned char *p;
 unsigned char *sprpos2data;
 
 sprpos2ptrofs = Areas[areanum].sprpos2ptrofs - 0x08000 + Areas[areanum].ROMofs;
 p = &fileptr[sprpos2ptrofs + (posnum << 1)];
-sprpos2data = *(unsigned short *)p - 0x08000 + Areas[areanum].ROMofs + fileptr;
+sprpos2data = (p[0] | (p[1] << 8)) - 0x08000 + Areas[areanum].ROMofs + fileptr;
 return sprpos2data;
 };
 
 unsigned char *GetFramePointer(unsigned int framenum, unsigned int areanum)
 {
 unsigned int frame2ptrofs;
-void *p;
+const unsigned char *p;
 unsigned char *frame2data;
 
 frame2ptrofs = Areas[areanum].frame2ptrofs - 0x08000 + Areas[areanum].ROMofs;
 p = &fileptr[frame2ptrofs + (framenum << 1)];
-frame2data = *(unsigned short *)p - 0x08000 + Areas[areanum].ROMofs + fileptr;
+frame2data = (p[0] | (p[1] << 8)) - 0x08000 + Areas[areanum].ROMofs + fileptr;
 return frame2data;
 };
 
@@ -900,7 +900,7 @@ unsigned char data;
 
 for (int i=0; i<32; i++)
     {
-    color = p2[i];
+    color = p2[i] & 0x3F; // NES palette indices are six bits.
     data = NESPalette[(color << 2) + 0];
     p1[(i << 2) + 2] = data;
     data = NESPalette[(color << 2) + 1];
